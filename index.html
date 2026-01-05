@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mema's Japan Journals: 1959 & 1964</title>
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --text-color: #2c3e50;
+            --accent-color: #c0392b; /* Japan Red */
+            --secondary-accent: #2980b9;
+            --card-bg: #ffffff;
+            --timeline-line: #e0e0e0;
+            --font-main: 'Georgia', serif;
+            --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: padding 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            max-height: 100px;
+            opacity: 1;
+        }
+
+        header.scrolled h1 {
+            font-size: 0;
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-family: var(--font-sans);
+            font-weight: 300;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            max-height: 50px;
+        }
+
+        header.scrolled p {
+            opacity: 0;
+            max-height: 0;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            transition: margin-top 0.3s ease;
+        }
+
+        header.scrolled nav {
+            margin-top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        nav a:hover {
+            border-color: white;
+        }
+
+        /* Adjust scroll margin for sections so header doesn't cover title */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .trip-section {
+            margin-bottom: 4rem;
+        }
+
+        .trip-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--timeline-line);
+        }
+
+        .day-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            left: -26px; /* Adjust based on timeline padding */
+            top: 20px;
+            width: 14px;
+            height: 14px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid var(--bg-color);
+        }
+
+        .date-header {
+            font-family: var(--font-sans);
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .location-tag {
+            display: inline-block;
+            background-color: #eee;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .journal-entry {
+            font-style: italic;
+            color: #444;
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-left: 4px solid #ccc;
+            margin-bottom: 1.5rem;
+        }
+
+        .details-section h4 {
+            margin: 0 0 0.5rem;
+            font-family: var(--font-sans);
+            color: var(--text-color);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .details-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .details-list li::before {
+            content: '•';
+            color: var(--secondary-accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .establishment-status {
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            margin-top: 1rem;
+            background-color: #f0f4f8;
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .status-open { background-color: #27ae60; }
+        .status-rebuilt { background-color: #f39c12; }
+        .status-closed { background-color: #7f8c8d; }
+        .status-unknown { background-color: #95a5a6; }
+
+        a.map-link {
+            color: var(--secondary-accent);
+            text-decoration: none;
+            margin-left: 5px;
+            font-size: 0.85rem;
+        }
+
+        a.map-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #eee;
+            color: #777;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .timeline { padding-left: 10px; }
+            .day-card::before { left: -18px; width: 10px; height: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mema's Japan Journals</h1>
+    <p>Retracing Steps: 1959 & 1964</p>
+    <nav>
+        <a href="#trip1">Trip 1: 1959</a>
+        <a href="#trip2">Trip 2: 1964</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="intro">
+        <p>A digitized itinerary based on Mema's original travel diaries, transcribed and published by A. Price (<a href="https://medium.com/@aprice8188/memas-travel-journal-6-to-far-east-1959-415e395b1bed" target="_blank">Trip 1</a>, <a href="https://medium.com/@aprice8188/memas-travel-journal-10-olympic-games-australia-new-zealand-1964-9d9a134e5779" target="_blank">Trip 2</a>). This document outlines her route, the historic sites she visited, and the status of the establishments she patronized, helping to retrace her journey over 60 years later.</p>
+    </div>
+
+    <!-- New Summary & Map Section -->
+    <div class="summary-section" style="margin-bottom: 4rem; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee;">
+        <h2 style="text-align: center; color: var(--text-color); margin-top: 0;">Itinerary Overview</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 0.5rem; display: inline-block;">Trip 1: 1959</h3>
+                <p><strong>The Grand Tour (Aug 17 - Sept 11)</strong></p>
+                <p>A comprehensive 25-day journey across Japan. Starting in <strong>Tokyo</strong>, Mema traveled north to the shrines of <strong>Nikko</strong> and <strong>Kinugawa</strong>. She then took the train west to the cultural capitals of <strong>Kyoto</strong> and <strong>Nara</strong>, continuing to <strong>Osaka</strong> and the port of <strong>Kobe</strong>. A ferry took her to the hot springs of <strong>Beppu</strong> on Kyushu. The return journey included stops in <strong>Iwakuni</strong>, <strong>Atami</strong>, and <strong>Hakone</strong>, ending in Tokyo before departing for Hong Kong.</p>
+                
+                <h3 style="color: var(--secondary-accent); border-bottom: 2px solid var(--secondary-accent); padding-bottom: 0.5rem; display: inline-block; margin-top: 1.5rem;">Trip 2: 1964</h3>
+                <p><strong>The Olympic Games (Oct 7 - Nov 1)</strong></p>
+                <p>Centered around the 1964 Tokyo Olympics. The itinerary focused heavily on <strong>Tokyo</strong> for events and social gatherings. Post-Games, the group retraced some favorite steps to <strong>Kamakura</strong> and <strong>Hakone</strong>, then returned to <strong>Kyoto</strong> and <strong>Nara</strong>. A new excursion was made to the pearl island of <strong>Toba</strong> before departing from Osaka to Hong Kong.</p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+                <!-- Simplified Abstract SVG Map -->
+                <svg viewBox="0 0 500 400" style="width: 100%; height: auto; background: #f0f8ff; border-radius: 8px; border: 1px solid #dae1e7;">
+                    <!-- Styles -->
+                    <style>
+                        .map-land { fill: #fff; stroke: #cbd5e0; stroke-width: 2; }
+                        .map-route-1 { fill: none; stroke: var(--accent-color); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+                        .map-route-2 { fill: none; stroke: var(--secondary-accent); stroke-width: 3; stroke-dasharray: 6,4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+                        .map-point { fill: #333; }
+                        .map-label { font-family: sans-serif; font-size: 10px; fill: #555; font-weight: bold; }
+                    </style>
+                    
+                    <!-- Rough Japan Shape (Abstract) -->
+                    <!-- Kyushu -->
+                    <path class="map-land" d="M 50,280 L 80,260 L 110,270 L 90,310 L 50,300 Z" />
+                    <!-- Shikoku -->
+                    <path class="map-land" d="M 120,260 L 160,250 L 170,280 L 130,290 Z" />
+                    <!-- Honshu -->
+                    <path class="map-land" d="M 90,250 L 130,230 L 180,210 L 250,180 L 300,120 L 350,100 L 380,130 L 320,180 L 280,230 L 220,250 L 180,240 Z" />
+                    <!-- Hokkaido -->
+                    <path class="map-land" d="M 330,80 L 360,50 L 420,60 L 400,100 L 350,110 Z" />
+
+                    <!-- Route 1 (1959) -->
+                    <!-- Tokyo -> Nikko -> Tokyo -> Kyoto -> Osaka -> Beppu -> Iwakuni -> Hakone -> Tokyo -->
+                    <polyline class="map-route-1" points="300,200 300,170 300,200 190,230 170,235 60,280 85,255 280,210 300,200" />
+                    
+                    <!-- Route 2 (1964) -->
+                    <!-- Tokyo -> Hakone -> Kyoto -> Nara -> Osaka -> Toba -> Osaka -->
+                    <polyline class="map-route-2" points="300,200 280,210 190,230 195,240 170,235 210,250 170,235" />
+
+                    <!-- Cities -->
+                    <circle cx="300" cy="200" r="4" class="map-point" /><text x="310" y="200" class="map-label">Tokyo</text>
+                    <circle cx="300" cy="170" r="3" class="map-point" /><text x="310" y="170" class="map-label">Nikko</text>
+                    <circle cx="280" cy="210" r="3" class="map-point" /><text x="280" y="230" class="map-label">Hakone</text>
+                    <circle cx="190" cy="230" r="4" class="map-point" /><text x="180" y="220" class="map-label">Kyoto</text>
+                    <circle cx="170" cy="235" r="3" class="map-point" /><text x="135" y="235" class="map-label">Osaka</text>
+                    <circle cx="195" cy="240" r="3" class="map-point" /><text x="195" y="255" class="map-label">Nara</text>
+                    <circle cx="60" cy="280" r="4" class="map-point" /><text x="50" y="270" class="map-label">Beppu</text>
+                    <circle cx="85" cy="255" r="3" class="map-point" /><text x="85" y="245" class="map-label">Iwakuni</text>
+                    <circle cx="210" cy="250" r="3" class="map-point" /><text x="215" y="260" class="map-label">Toba</text>
+                    
+                    <!-- Legend -->
+                    <rect x="350" y="300" width="120" height="60" fill="white" stroke="#ccc" rx="4" />
+                    <line x1="360" y1="320" x2="390" y2="320" stroke="var(--accent-color)" stroke-width="3" />
+                    <text x="400" y="324" font-family="sans-serif" font-size="12">1959 Trip</text>
+                    <line x1="360" y1="345" x2="390" y2="345" stroke="var(--secondary-accent)" stroke-width="3" stroke-dasharray="6,4" />
+                    <text x="400" y="349" font-family="sans-serif" font-size="12">1964 Trip</text>
+                </svg>
+                <p style="text-align: center; font-size: 0.8rem; color: #777; margin-top: 0.5rem;">*Map is a stylized approximation of routes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRIP 1 -->
+    <section id="trip1" class="trip-section">
+        <div style="text-align: center;"><h2 class="trip-title">Trip 1: August 1959</h2></div>
+        <div class="timeline">
+
+            <!-- Day 1 -->
+            <div class="day-card">
+                <div class="date-header">August 17, 1959</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Took bus into Imperial Hotel-Lunch in old part (delightful)... Before lunch we went to Victoria’s Pearls... After lunch we took taxis to Japan Art Industries Co. Ltd... Had dinner in Hotel... Had our first hot saki -very good."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Imperial Hotel (Old Building)</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>The iconic Frank Lloyd Wright building Mema visited was demolished in 1967. The lobby is preserved at <a href="https://www.google.com/maps/search/Meiji-mura+museum" class="map-link" target="_blank">Meiji-mura Museum</a>. The current Imperial Hotel stands on the same site.
+                        <br><a href="https://www.google.com/maps/search/Imperial+Hotel+Tokyo" class="map-link" target="_blank">View Current Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Victoria's Pearls (Yuraku Bldg)</strong> <span class="status-badge status-closed">Closed</span>
+                        <br>Likely a tourist shop of the era. The Yuraku Building area has been heavily redeveloped.
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Japan Art Industries (Nihonbashi)</strong> <span class="status-badge status-closed">Closed</span>
+                        <br>Historical export shop, exact current existence unlikely.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="day-card">
+                <div class="date-header">August 18, 1959</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Hal and I did a little looking around old Imperial... I went to the Mitsukoshi Dept. Store... Lunch at restaurant Kazuo... went to Ginza St. to Ando Cloisonne Co... then looked + pearls at Mikimoto Inc."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li>Mitsukoshi Department Store (Nihonbashi) - <em>Still a landmark.</em></li>
+                        <li>Ginza Shopping District</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Restaurant Kazuo (Nagatacho)</strong> <span class="status-badge status-unknown">Unknown</span>
+                        <br>Likely a private Ryotei or small establishment that has closed.
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Ando Cloisonne Co.</strong> <span class="status-badge status-open">Open</span>
+                        <br>Still operating in Ginza. A historic cloisonné specialty store.
+                        <br><a href="https://www.google.com/maps/search/Ando+Cloisonne+Ginza" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Mikimoto Inc.</strong> <span class="status-badge status-open">Open</span>
+                        <br>The originator of cultured pearls. Flagship store still in Ginza.
+                        <br><a href="https://www.google.com/maps/search/Mikimoto+Ginza" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="day-card">
+                <div class="date-header">August 19, 1959</div>
+                <div class="location-tag">Tokyo &rarr; Nikko</div>
+                <div class="journal-entry">
+                    "2nd class train... Very pleasant when moving... Hal brought the three women in a cab to the Nikko Kanaya Hotel... We are in a little separate part of the Hotel very nice + comfortable."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Nikko Kanaya Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Japan's oldest classic resort hotel. Still operating and very historic.
+                        <br><a href="https://www.google.com/maps/search/Nikko+Kanaya+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="day-card">
+                <div class="date-header">August 20, 1959</div>
+                <div class="location-tag">Nikko</div>
+                <div class="journal-entry">
+                    "Started out to walk to Sacred Bridge... Then walked up the old rough steps to the shrine... The Tosho-gu Shrine is beautiful (best in Japan)... Never saw such droves of school children."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Shinkyo Bridge (Sacred Bridge):</strong> Just below the hotel.</li>
+                        <li><strong>Nikko Tosho-gu Shrine:</strong> The famous lavish shrine dedicated to Tokugawa Ieyasu.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="day-card">
+                <div class="date-header">August 21, 1959</div>
+                <div class="location-tag">Nikko</div>
+                <div class="journal-entry">
+                    "Headed for Kegon Falls... Akechidaira... Lake Chuzenji... Stopped at Rinnoji Temple... drove on around the lake + to a trout hatchery."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Akechidaira Ropeway:</strong> Offers views of the falls.</li>
+                        <li><strong>Kegon Falls:</strong> One of Japan's most famous waterfalls.</li>
+                        <li><strong>Lake Chuzenji:</strong> Scenic lake above Nikko.</li>
+                        <li><strong>Rinno-ji Temple:</strong> Famous Buddhist temple in the Nikko complex.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div class="day-card">
+                <div class="date-header">August 23, 1959</div>
+                <div class="location-tag">Nikko &rarr; Kinugawa</div>
+                <div class="journal-entry">
+                    "Drive 13 miles to Kinugawa spa... Kinugawa breath taking. River in deep gorge... went to Kinugawa Onsen Hotel-beautiful."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Kinugawa Onsen Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Still operating as a major ryokan/hotel in the area.
+                        <br><a href="https://www.google.com/maps/search/Kinugawa+Onsen+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 9 -->
+            <div class="day-card">
+                <div class="date-header">August 25, 1959</div>
+                <div class="location-tag">Kinugawa &rarr; Tokyo &rarr; Kyoto</div>
+                <div class="journal-entry">
+                    "Mr. Nanaka met us with cabs + took us to Hotel Tori. Had Japanese bath... Slept pretty good on floor."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Hotel Tori (Ryokan Tori)</strong> <span class="status-badge status-open">Open</span>
+                        <br>Likely "Ryokan Tori". A traditional inn in Kyoto.
+                        <br><a href="https://www.google.com/maps/search/Ryokan+Tori+Kyoto" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 10 -->
+            <div class="day-card">
+                <div class="date-header">August 26, 1959</div>
+                <div class="location-tag">Kyoto</div>
+                <div class="journal-entry">
+                    "Nijo Castle... Kinkakuji Temple (Gold Pavilion)... Kapafune, a tempura restaurant... Katsura Imperial Villa... Kokedera (Moss Temple)... Ryoan-ji temple (Rock Garden)... Hotel the Miyako... Kyoyamata... finest Japanese restaurant."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Nijo Castle:</strong> Shogun's residence.</li>
+                        <li><strong>Kinkaku-ji:</strong> The Golden Pavilion.</li>
+                        <li><strong>Katsura Imperial Villa:</strong> Famous for its gardens/architecture.</li>
+                        <li><strong>Saiho-ji (Kokedera):</strong> The Moss Temple (Requires reservation).</li>
+                        <li><strong>Ryoan-ji:</strong> Famous Zen rock garden.</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Miyako Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Now the "Westin Miyako Kyoto". Historic hotel on the hills.
+                        <br><a href="https://www.google.com/maps/search/Westin+Miyako+Kyoto" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Kyoyamata</strong> <span class="status-badge status-open">Open</span>
+                        <br>A historic Kaiseki restaurant, likely "Kodaiji Kyoyamato" (Michelin starred).
+                        <br><a href="https://www.google.com/maps/search/Kyoyamato+Kyoto" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Kapafune (Tempura)</strong> <span class="status-badge status-unknown">Unknown</span>
+                        <br>Could not verify current existence.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 11 -->
+            <div class="day-card">
+                <div class="date-header">August 27, 1959</div>
+                <div class="location-tag">Kyoto</div>
+                <div class="journal-entry">
+                    "Heian Shrine... Imperial Palace... Shugakuin Imperial Villa... Lunch at Junidanya... Hozu River... shoot the rapids."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Heian Shrine:</strong> Large orange torii gate and garden.</li>
+                        <li><strong>Kyoto Imperial Palace:</strong> Former ruling palace.</li>
+                        <li><strong>Shugakuin Imperial Villa:</strong> Famous hillside gardens.</li>
+                        <li><strong>Hozu River Boat Ride:</strong> Traditional boat ride to Arashiyama.</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Junidanya</strong> <span class="status-badge status-open">Open</span>
+                        <br>Historic restaurant in Gion, known as the originator of Shabu-shabu.
+                        <br><a href="https://www.google.com/maps/search/Junidanya+Kyoto" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 12 -->
+            <div class="day-card">
+                <div class="date-header">August 28, 1959</div>
+                <div class="location-tag">Kyoto &rarr; Uji &rarr; Nara</div>
+                <div class="journal-entry">
+                    "Stopped at Uji to see Phoenix Hall of Byodoin Temple... Daiji temple (Todaiji)... Nara Park... Kasuga Shrine... cormorant fishing."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Byodo-in (Uji):</strong> The Phoenix Hall (on the 10 yen coin).</li>
+                        <li><strong>Todai-ji (Nara):</strong> Great Buddha Hall.</li>
+                        <li><strong>Kasuga Taisha:</strong> Shrine with thousands of lanterns.</li>
+                        <li><strong>Nara Park:</strong> Famous for bowing deer.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Day 13 -->
+            <div class="day-card">
+                <div class="date-header">August 29, 1959</div>
+                <div class="location-tag">Kyoto</div>
+                <div class="journal-entry">
+                    "Tatsumura Silk Mansion... Nishimura’s Lacquer Factory. Met R+S at Masanoya Restaurant."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Tatsumura Textile</strong> <span class="status-badge status-open">Open</span>
+                        <br>Famous silk weavers.
+                        <br><a href="https://www.google.com/maps/search/Tatsumura+Art+Textile" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Nishimura Lacquer (Zohiko)</strong> <span class="status-badge status-open">Open</span>
+                        <br>Likely "Zohiko", the renowned lacquerware shop run by the Nishimura family.
+                        <br><a href="https://www.google.com/maps/search/Zohiko+Lacquer" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Day 14 -->
+            <div class="day-card">
+                <div class="date-header">August 30, 1959</div>
+                <div class="location-tag">Kyoto &rarr; Osaka &rarr; Ferry</div>
+                <div class="journal-entry">
+                    "Drove to see Osaka Castle... To dock-boat left at 4:30 P.M... Stopped at Kobe."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Osaka Castle:</strong> Massive fortress with moats.</li>
+                    </ul>
+                </div>
+            </div>
+            
+             <!-- Day 15 -->
+            <div class="day-card">
+                <div class="date-header">August 31, 1959</div>
+                <div class="location-tag">Beppu</div>
+                <div class="journal-entry">
+                    "In Beppu... Hotel man met us... Suginoi Ryokan on it. Taxied thru town + up the hill to beautiful Jap. hotel."
+                </div>
+                <div class="details-section">
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Suginoi Hotel (Ryokan)</strong> <span class="status-badge status-open">Open</span>
+                        <br>Still a massive, famous resort hotel in Beppu with large baths.
+                        <br><a href="https://www.google.com/maps/search/Suginoi+Hotel+Beppu" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 16 -->
+            <div class="day-card">
+                <div class="date-header">September 1, 1959</div>
+                <div class="location-tag">Beppu</div>
+                <div class="journal-entry">
+                    "Took tour of 'Jigo Ku' Hot Spring Hell... then up Mt. Takasaki or Monkey Mt. Really a sight -500 monkeys all around you."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Beppu Hells (Jigoku):</strong> Famous viewing hot springs.</li>
+                        <li><strong>Mt. Takasaki Monkey Park:</strong> Wild monkey reserve, still very popular.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Day 17 -->
+            <div class="day-card">
+                <div class="date-header">September 2, 1959</div>
+                <div class="location-tag">Beppu &rarr; Iwakuni &rarr; Train</div>
+                <div class="journal-entry">
+                    "Beautiful trip... Arrived about 6 P.M. Came to Nasaka Grand Hotel for cocktails + dinner-2nd class train leaves at 10:30 P.M... Rough train... Not too comfortable but cool."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Iwakuni Kokusai Kanko Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Likely the "Nasaka Grand Hotel" mentioned (likely a mishearing of 'Nishiki' or 'Kanko'). Historic hotel near Kintai Bridge.
+                        <br><a href="https://www.google.com/maps/search/Iwakuni+Kokusai+Kanko+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 18 -->
+            <div class="day-card">
+                <div class="date-header">September 3, 1959</div>
+                <div class="location-tag">Atami &rarr; Hakone</div>
+                <div class="journal-entry">
+                    "Off at Atami at 7:15... then to Atami Fujiya Hotel for Brkf... Passed Hakone Lake+on up to hotel. Kowaki-En in Fuji Nat. Park."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Atami New Fujiya Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Classic resort hotel in Atami.
+                        <br><a href="https://www.google.com/maps/search/Atami+New+Fujiya+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Hakone Hotel Kowakien</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>Recently rebuilt (2023). Mema stayed here for several days.
+                        <br><a href="https://www.google.com/maps/search/Hakone+Hotel+Kowakien" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 20 -->
+            <div class="day-card">
+                <div class="date-header">September 5, 1959</div>
+                <div class="location-tag">Hakone</div>
+                <div class="journal-entry">
+                    "M.L. + I went down to Fujiya Hotel."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Fujiya Hotel (Miyanoshita)</strong> <span class="status-badge status-open">Open</span>
+                        <br>One of Japan's most famous historic hotels.
+                        <br><a href="https://www.google.com/maps/search/Fujiya+Hotel+Hakone" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 21 -->
+            <div class="day-card">
+                <div class="date-header">September 6, 1959</div>
+                <div class="location-tag">Hakone</div>
+                <div class="journal-entry">
+                    "Komagatake + took cable car to top... drove on down to Lake Hakone - had lunch at Hakone hotel."
+                </div>
+                <div class="details-section">
+                    <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Hakone Komagatake Ropeway:</strong> Still operates with views of Fuji (weather permitting).</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Hakone Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Located right on the lake shore.
+                        <br><a href="https://www.google.com/maps/search/Hakone+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 22 -->
+            <div class="day-card">
+                <div class="date-header">September 7, 1959</div>
+                <div class="location-tag">Hakone &rarr; Kamakura &rarr; Tokyo</div>
+                <div class="journal-entry">
+                    "Kamakura where we went to see The Bronze Buddha cast in 1252... Shochiku Girls Revue Troupe. They were excellent-scenery beautiful... Lasted 2 1/2 hrs without a break."
+                </div>
+                <div class="details-section">
+                     <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Kotoku-in (Great Buddha):</strong> The bronze statue remains unchanged.</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Shochiku Girls Revue (SKD)</strong> <span class="status-badge status-closed">Closed</span>
+                        <br>The troupe performed at the Kokusai Theater in Asakusa. Disbanded in 1982.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 23 -->
+            <div class="day-card">
+                <div class="date-header">September 8, 1959</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Dinner at Mr. Anzai’s home... House very modern-bar-furniture... had tempura."
+                </div>
+                <div class="details-section">
+                    <p><em>Private residence visit.</em></p>
+                </div>
+            </div>
+
+            <!-- Day 24 -->
+            <div class="day-card">
+                <div class="date-header">September 9, 1959</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Did enjoy the pictures in 'memorial Picture Gallery' Meiji Jingu... We had drinks in basement at Skoal Bar + smorgesbord dinner."
+                </div>
+                <div class="details-section">
+                     <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Meiji Memorial Picture Gallery:</strong> Still open in the Outer Garden of Meiji Jingu.</li>
+                    </ul>
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Skoal Bar (Imperial Hotel)</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>Was a bar in the old Imperial Hotel. The "Old Imperial Bar" in the current hotel pays homage to this era.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 25 -->
+            <div class="day-card">
+                <div class="date-header">September 10, 1959</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Went down to Heiando’s to get laquer table... then all went to Kabuki... then to Queen Bee night club... South of the border floor show."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Yamada Heiando</strong> <span class="status-badge status-open">Open</span>
+                        <br>Premier lacquerware brand, still operating (likely in Daikanyama or Nihonbashi now).
+                        <br><a href="https://www.google.com/maps/search/Yamada+Heiando" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Kabuki-za</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>The main theater has been rebuilt but is on the same spot in Ginza.
+                        <br><a href="https://www.google.com/maps/search/Kabukiza+Theatre" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Queen Bee Nightclub</strong> <span class="status-badge status-closed">Closed</span>
+                        <br>A legendary hostess club of the 1950s/60s in Ginza. Long gone.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 26 -->
+            <div class="day-card">
+                <div class="date-header">September 11, 1959</div>
+                <div class="location-tag">Tokyo &rarr; Hong Kong</div>
+                <div class="journal-entry">
+                    "Left Hotel 8:30... Super plane... Arrived on time... all had good dinner at Gattis here in hotel."
+                </div>
+                <div class="details-section">
+                    <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Gaddi's (The Peninsula Hong Kong)</strong> <span class="status-badge status-open">Open</span>
+                        <br>Still one of the most prestigious French restaurants in Asia, located in The Peninsula.
+                        <br><a href="https://www.google.com/maps/search/Gaddis+Peninsula+Hong+Kong" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRIP 2 -->
+    <section id="trip2" class="trip-section">
+        <div style="text-align: center;"><h2 class="trip-title">Trip 2: October 1964 (Olympics)</h2></div>
+        <div class="timeline">
+
+            <div class="day-card">
+                <div class="date-header">October 10, 1964</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Olympic opening ceremonies... Restaurant Kazuo... Akasaka Misono... steak house... cooked thick steak in center of table."
+                </div>
+                <div class="details-section">
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Misono (Steak House)</strong> <span class="status-badge status-open">Open</span>
+                        <br>Originator of Teppanyaki. Akasaka branch may be closed, but Shinjuku and Ginza branches exist.
+                        <br><a href="https://www.google.com/maps/search/Misono+Steak+Tokyo" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="date-header">October 16, 1964</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Restaurant Chin-Zan Sq in a garden on top of hill... Korean food... Dinner at Hotel Okura."
+                </div>
+                <div class="details-section">
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Hotel Chinzanso Tokyo</strong> <span class="status-badge status-open">Open</span>
+                        <br>Famous for its massive garden. Still a luxury hotel.
+                        <br><a href="https://www.google.com/maps/search/Hotel+Chinzanso+Tokyo" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>Hotel Okura</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>Original building demolished 2015, now "The Okura Tokyo".
+                        <br><a href="https://www.google.com/maps/search/The+Okura+Tokyo" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="date-header">October 18, 1964</div>
+                <div class="location-tag">Tokyo</div>
+                <div class="journal-entry">
+                    "Hotel New Otani which has the revolving cocktail room on the roof."
+                </div>
+                <div class="details-section">
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Hotel New Otani</strong> <span class="status-badge status-open">Open</span>
+                        <br>The revolving restaurant "VIEW & DINING THE SKY" still operates.
+                        <br><a href="https://www.google.com/maps/search/Hotel+New+Otani+Tokyo" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="date-header">October 26, 1964</div>
+                <div class="location-tag">Kamakura &rarr; Hakone</div>
+                <div class="journal-entry">
+                    "Kamakura... giant image of Buddha... Enoshima... Hotel Kowakien."
+                </div>
+                <div class="details-section">
+                     <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Kamakura Daibutsu:</strong> Great Buddha.</li>
+                        <li><strong>Enoshima:</strong> Coastal island.</li>
+                    </ul>
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Hakone Hotel Kowakien</strong> <span class="status-badge status-rebuilt">Rebuilt</span>
+                        <br>Recently rebuilt and reopened (July 2023).
+                        <br><a href="https://www.google.com/maps/search/Hakone+Hotel+Kowakien" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="date-header">October 30, 1964</div>
+                <div class="location-tag">Nara &rarr; Osaka</div>
+                <div class="journal-entry">
+                    "Horyuji Temple where the oldest Pagoda... Lunch at the Nara Hotel... New Osaka Hotel."
+                </div>
+                <div class="details-section">
+                     <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Horyu-ji:</strong> Oldest wooden structures in the world.</li>
+                    </ul>
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Nara Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>The "State Guest House of the Kansai". Still operating.
+                        <br><a href="https://www.google.com/maps/search/Nara+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                    <div class="establishment-status">
+                        <strong>New Osaka Hotel</strong> <span class="status-badge status-open">Open</span>
+                        <br>Still operating near Shin-Osaka station.
+                        <br><a href="https://www.google.com/maps/search/New+Osaka+Hotel" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card">
+                <div class="date-header">October 31, 1964</div>
+                <div class="location-tag">Osaka &rarr; Toba</div>
+                <div class="journal-entry">
+                    "Mikimoto’s Pearl Island... Toba Hotel International... Ise Grand Shrine... Osaka Grand Hotel."
+                </div>
+                <div class="details-section">
+                     <h4>Sites & Activities</h4>
+                    <ul class="details-list">
+                        <li><strong>Mikimoto Pearl Island:</strong> Pearl diving demonstrations.</li>
+                        <li><strong>Ise Jingu (Grand Shrine):</strong> Japan's most sacred Shinto shrine.</li>
+                    </ul>
+                     <h4>Establishments & Status</h4>
+                    <div class="establishment-status">
+                        <strong>Toba Hotel International</strong> <span class="status-badge status-open">Open</span>
+                        <br>Classic resort hotel overlooking the bay.
+                        <br><a href="https://www.google.com/maps/search/Toba+Hotel+International" class="map-link" target="_blank">View Location</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>Generated for Mema's Great-Grandson • Japan Trip 2026</p>
+    <div style="margin-top: 1rem; font-size: 0.8rem; border-top: 1px solid #ccc; padding-top: 1rem;">
+        <p>Original digitized journals published by A. Price on Medium:</p>
+        <p>
+            <a href="https://medium.com/@aprice8188/memas-travel-journal-6-to-far-east-1959-415e395b1bed" target="_blank" style="color: #777;">Trip 1: To Far East (1959)</a> | 
+            <a href="https://medium.com/@aprice8188/memas-travel-journal-10-olympic-games-australia-new-zealand-1964-9d9a134e5779" target="_blank" style="color: #777;">Trip 2: Olympic Games (1964)</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Shrink header on scroll
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+
+</body>
+</html>
